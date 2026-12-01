@@ -52,10 +52,11 @@ x-shared:
       LETSENCRYPT_HOST:
       LETSENCRYPT_EMAIL:
 
-    image: ${IMAGE_REPO:-ghcr.io/zammad/zammad}:${VERSION:-6.5.2-67}
+    image: ${IMAGE_REPO:-ghcr.io/zammad/zammad}:${VERSION:-7.2.3-0000}
     restart: ${RESTART:-always}
     volumes:
       - zammad-storage:/opt/zammad/storage
+      - /opt/securesteps/zammad/notification_gate.rb:/opt/zammad/config/initializers/securesteps_notification_gate.rb:ro
     depends_on:
       - zammad-memcached
       - zammad-postgresql
